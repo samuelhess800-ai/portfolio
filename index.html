@@ -3,258 +3,214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samuel David Hess | Portfolio</title>
+<title>Samuel David Hess | Freiraumplanung & Technische Detailplanung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root {
- --primary:#2e5a44; --border:#e2e8f0; --bg:#f8f9fa;
+  --papier:#F4F6F2; --flaeche:#FFFFFF; --tinte:#18231D; --grau:#5A665F;
+  --moos:#2E5A44; --moos-dunkel:#1F4030; --linie:#D3DAD2; --marker:#E0A800;
+  --head:'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body:'Public Sans', Arial, sans-serif;
 }
-body {
- font-family: Arial, sans-serif;
- max-width: 1100px;
- margin:0 auto;
- padding:30px 20px;
- line-height:1.6;
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; background:var(--papier); color:var(--tinte); font:400 17px/1.65 var(--body); }
+img { max-width:100%; height:auto; display:block; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--marker); outline-offset:3px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+/* Navigation */
+.nav { position:sticky; top:0; z-index:50; background:rgba(244,246,242,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--linie); }
+.nav .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; height:56px; }
+.nav b { font:600 16px var(--head); }
+.nav ul { display:flex; gap:22px; list-style:none; margin:0; padding:0; overflow-x:auto; }
+.nav a { text-decoration:none; font-size:14.5px; color:var(--grau); white-space:nowrap; padding:4px 0; border-bottom:2px solid transparent; }
+.nav a:hover { color:var(--moos); border-color:var(--marker); }
+
+/* Hero */
+.hero { background:var(--moos-dunkel); color:#fff; padding:96px 0 84px; position:relative; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:0; opacity:.14;
+  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);
+  background-size:48px 48px; mask-image:linear-gradient(100deg,transparent 30%,#000); -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000); }
+.hero .wrap { position:relative; }
+.hero h1 { font:700 clamp(44px,8vw,96px)/.98 var(--head); margin:0 0 24px; letter-spacing:-.02em; max-width:12ch; }
+.hero p { font:500 clamp(18px,2.4vw,24px)/1.4 var(--head); margin:0; max-width:34ch; color:#DDE8E0; padding-left:18px; border-left:4px solid var(--marker); }
+
+/* Sections */
+section { padding:72px 0 8px; }
+h2 { font:600 clamp(26px,3.4vw,36px)/1.15 var(--head); margin:0 0 12px; letter-spacing:-.01em; }
+.lead { color:var(--grau); max-width:62ch; margin:0 0 32px; }
+
+/* Werdegang als Zeitleiste */
+.timeline { list-style:none; margin:32px 0 0; padding:0 0 0 28px; border-left:2px solid var(--moos); }
+.timeline li { position:relative; padding:0 0 28px; }
+.timeline li::before { content:""; position:absolute; left:-37px; top:7px; width:14px; height:14px; border-radius:50%; background:var(--papier); border:3px solid var(--moos); }
+.timeline li:last-child::before { background:var(--marker); border-color:var(--moos-dunkel); }
+.timeline strong { display:block; font:600 20px var(--head); }
+.timeline span { color:var(--grau); }
+
+/* Pläne */
+.plans { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.plan { margin:0; background:var(--flaeche); border:1px solid var(--linie); border-radius:6px; overflow:hidden; }
+.plan:first-child { grid-column:1 / -1; }
+.plan button { all:unset; display:block; width:100%; cursor:zoom-in; }
+.plan button:focus-visible { outline:3px solid var(--marker); outline-offset:-3px; }
+.plan img { width:100%; }
+.plan figcaption { padding:12px 16px; font-size:14.5px; color:var(--grau); border-top:1px solid var(--linie); }
+.single { background:var(--flaeche); border:1px solid var(--linie); border-radius:6px; overflow:hidden; margin:0; }
+dialog { border:0; padding:0; background:transparent; max-width:96vw; max-height:96vh; }
+dialog::backdrop { background:rgba(15,25,20,.85); }
+dialog img { max-height:92vh; border-radius:4px; background:#fff; }
+dialog button { position:absolute; top:8px; right:8px; font:600 14px var(--body); padding:8px 14px; border:0; border-radius:4px; background:#fff; cursor:pointer; }
+
+/* Ehrenamt */
+.ehrenamt { background:var(--flaeche); border:1px solid var(--linie); border-left:6px solid var(--moos); border-radius:6px; padding:28px 32px; max-width:820px; }
+.ehrenamt p { margin:0 0 12px; max-width:62ch; }
+.ehrenamt p:last-child { margin:0; }
+
+footer { margin-top:88px; padding:28px 0; border-top:1px solid var(--linie); text-align:center; color:var(--grau); font-size:14.5px; }
+
+/* Karte */
+.karte { background:var(--flaeche); border:1px solid var(--linie); border-radius:6px; padding:16px; }
+.karte-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.karte-head h3 { font:600 20px var(--head); margin:0; }
+.karte-head span { font-size:14px; color:var(--grau); }
+#legende { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.chip { display:inline-flex; align-items:center; gap:7px; font:500 13.5px var(--body); padding:6px 12px; border-radius:100px; border:1px solid var(--linie); background:var(--papier); color:var(--tinte); cursor:pointer; }
+.chip:hover { border-color:var(--moos); }
+.chip.off { opacity:.4; }
+.chip i { width:10px; height:10px; border-radius:50%; flex:none; }
+.chip em { font-style:normal; color:var(--grau); }
+.holder { position:relative; }
+#referenzkarte { height:600px; border-radius:4px; border:1px solid var(--linie); background:#E9ECE6; z-index:1; }
+#reset { position:absolute; z-index:500; bottom:14px; right:14px; background:#fff; border:1px solid var(--linie); border-radius:4px; font:500 13.5px var(--body); color:var(--moos); padding:8px 14px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+.pin { width:30px; height:40px; transform:translate(-15px,-38px); filter:drop-shadow(0 3px 3px rgba(20,25,20,.35)); }
+.leaflet-popup-content-wrapper { border-radius:6px; }
+.pop { font-family:var(--body); min-width:200px; }
+.pop .kat { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; margin-bottom:6px; }
+.pop .kat i { width:8px; height:8px; border-radius:50%; }
+.pop h4 { margin:0 0 6px; font:600 16px/1.25 var(--head); }
+.pop p { margin:0; font-size:13.5px; line-height:1.55; color:#46514a; }
+
+@media (max-width:720px) {
+  body { font-size:16px; }
+  .nav b { display:none; }
+  .hero { padding:64px 0 56px; }
+  .plans { grid-template-columns:1fr; }
+  #referenzkarte { height:460px; }
+  .ehrenamt { padding:22px; }
 }
-header {text-align:center;border-bottom:2px solid var(--border);margin-bottom:40px;padding-bottom:20px;}
-.section-title {border-left:4px solid var(--primary);padding-left:12px;}
-.card {
- background:var(--bg);
- border:1px solid var(--border);
- border-radius:8px;
- padding:15px;
- margin:12px 0;
-}
-.image-container {margin:20px 0;}
-.image-container img {width:100%;height:auto;border-radius:8px;border:1px solid var(--border);}
-.links-section {text-align:center;padding:30px;background:var(--bg);border-radius:8px;}
-.btn {display:inline-block;background:var(--primary);color:#fff;text-decoration:none;padding:12px 24px;border-radius:6px;}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
 
-<header>
-<h1>Samuel David Hess</h1>
-<p>Freiraumplanung & Technische Detailplanung</p>
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="wrap">
+    <b>Samuel David Hess</b>
+    <ul>
+      <li><a href="#projekt">Projekt</a></li>
+      <li><a href="#werdegang">Werdegang</a></li>
+      <li><a href="#referenzen">Referenzen</a></li>
+      <li><a href="#kompetenzen">Kompetenzen</a></li>
+      <li><a href="#ehrenamt">Ehrenamt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Samuel David Hess</h1>
+    <p>Freiraumplanung &amp; Technische Detailplanung</p>
+  </div>
 </header>
 
-<section>
-<h2 class="section-title">Projekt: Pergola & Rosengarten</h2>
-<p>Hier finden Sie die aktuellen Entwurfszeichnungen, Lagepläne und Pflanzkonzepte.</p>
+<main class="wrap">
+
+<section id="projekt">
+  <h2>Projekt: Pergola &amp; Rosengarten</h2>
+  <p class="lead">Aktuelle Entwurfszeichnungen, Lagepläne und Pflanzkonzepte. Ein Klick auf einen Plan öffnet die Großansicht.</p>
+  <div class="plans">
+    <figure class="plan"><button type="button" data-zoom><img src="projekt-lageplan.png" alt="Lageplan" loading="lazy"></button><figcaption>Lageplan</figcaption></figure>
+    <figure class="plan"><button type="button" data-zoom><img src="projekt-pergola.png" alt="Pergola" loading="lazy"></button><figcaption>Pergola</figcaption></figure>
+    <figure class="plan"><button type="button" data-zoom><img src="Rosengarten.png" alt="Rosengarten" loading="lazy"></button><figcaption>Rosengarten</figcaption></figure>
+    <figure class="plan"><button type="button" data-zoom><img src="Pflanzplan.png" alt="Pflanzplan" loading="lazy"></button><figcaption>Pflanzplan</figcaption></figure>
+    <figure class="plan"><button type="button" data-zoom><img src="Freiraumplanung.png" alt="Freiraumplanung" loading="lazy"></button><figcaption>Freiraumplanung</figcaption></figure>
+  </div>
 </section>
 
-<section>
-<h2 class="section-title">Werdegang</h2>
-<div class="card"><b>Bettina-von-Arnim-Oberschule</b><br>Allgemeine Hochschulreife</div>
-<div class="card"><b>TU Ilmenau</b><br>Akademische Ausbildung</div>
-<div class="card"><b>Berliner Hochschule für Technik (BHT)</b><br>Vertiefung & Studium</div>
-<div class="card"><b>TEGLa GmbH</b><br>Berufliche Praxis & Projektarbeit</div>
+<section id="werdegang">
+  <h2>Werdegang</h2>
+  <ol class="timeline">
+    <li><strong>Bettina-von-Arnim-Oberschule</strong><span>Allgemeine Hochschulreife</span></li>
+    <li><strong>TU Ilmenau</strong><span>Akademische Ausbildung</span></li>
+    <li><strong>Berliner Hochschule für Technik (BHT)</strong><span>Vertiefung &amp; Studium</span></li>
+    <li><strong>TEGLa GmbH</strong><span>Berufliche Praxis &amp; Projektarbeit</span></li>
+  </ol>
 </section>
 
-<section>
-<h2 class="section-title">Planunterlagen & Entwürfe</h2>
-<div class="image-container"><img src="projekt-lageplan.png" alt="Lageplan"></div>
-<div class="image-container"><img src="projekt-pergola.png" alt="Pergola"></div>
-<div class="image-container"><img src="Rosengarten.png" alt="Rosengarten"></div>
-<div class="image-container"><img src="Pflanzplan.png" alt="Pflanzplan"></div>
-<div class="image-container"><img src="Freiraumplanung.png" alt="Freiraumplanung"></div>
-</div>
+<section id="referenzen">
+  <h2>Referenzkarte</h2>
+  <p class="lead">Projekte im Großraum Berlin–Potsdam. Kategorien lassen sich über die Filter ein- und ausblenden.</p>
+  <div class="karte">
+    <div class="karte-head"><h3>Referenzprojekte</h3><span id="count-label"></span></div>
+    <div id="legende"></div>
+    <div class="holder">
+      <div id="referenzkarte"></div>
+      <button id="reset" type="button">Gesamtübersicht</button>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2 class="section-title">Referenzkarte</h2>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<section id="kompetenzen">
+  <h2>Kompetenzen</h2>
+  <figure class="single"><img src="Kompetenzen.png" alt="Kompetenzen" loading="lazy"></figure>
+</section>
+
+<section id="ehrenamt">
+  <h2>Ehrenamtliches Engagement</h2>
+  <div class="ehrenamt">
+    <p>Ehrenamtlicher Mitarbeiter der <strong>Deutschen Gartenbau-Gesellschaft 1822 e. V. (DGG 1822)</strong>. Verantwortlich für die technische Umsetzung der Webseite sowie die laufende Pflege und Aktualisierung der Inhalte, Darstellungen und Projektinformationen.</p>
+    <p>Ich habe die Webseite erstellt und betreue die kontinuierliche Weiterentwicklung der digitalen Inhalte.</p>
+  </div>
+  <figure class="single" style="margin-top:24px"><img src="Sportplatz.PNG" alt="Sportplatz" loading="lazy"></figure>
+</section>
+
+</main>
+
+<footer>&copy; 2026 Samuel David Hess. Alle Rechte vorbehalten.</footer>
+
+<dialog id="zoom"><img alt=""><button type="button" id="zoom-close">Schließen</button></dialog>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<style>
-  #tegla-wrap {
-    --moos: #2F4538;
-    --moos-hell: #4A6655;
-    --terrakotta: #C1652F;
-    --bernstein: #C99A45;
-    --schiefer: #5C6B70;
-    --lehm: #8C5A3C;
-    --tinte: #1F2A24;
-    --papier: #F6F3EC;
-    --linie: #E2DCCB;
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--papier);
-    border-radius: 14px;
-    padding: 18px 18px 14px;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.04) inset, 0 18px 40px -20px rgba(31,42,36,0.35);
-    border: 1px solid var(--linie);
-    margin: 20px 0;
-  }
-  #tegla-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-    padding: 0 4px;
-  }
-  #tegla-head h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 21px;
-    color: var(--tinte);
-    margin: 0;
-    letter-spacing: 0.1px;
-  }
-  #tegla-head span {
-    font-size: 12.5px;
-    color: var(--schiefer);
-  }
-  #tegla-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-    padding: 0 4px;
-  }
-  .tegla-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 5px 11px 5px 8px;
-    border-radius: 100px;
-    border: 1px solid var(--linie);
-    background: #fff;
-    color: var(--tinte);
-    cursor: pointer;
-    user-select: none;
-    transition: transform .12s ease, box-shadow .12s ease, opacity .15s ease;
-  }
-  .tegla-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -4px rgba(0,0,0,0.25); }
-  .tegla-chip.off { opacity: 0.38; }
-  .tegla-chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-  .tegla-chip .count { color: var(--schiefer); font-weight: 400; }
-
-  #tegla-referenzkarte {
-    width: 100% !important;
-    height: 650px !important;
-    min-height: 650px !important;
-    border-radius: 10px;
-    overflow: hidden;
-    z-index: 10;
-    display: block !important;
-    border: 1px solid var(--linie);
-    background: #EDEAE1;
-  }
-
-  /* Custom marker pin */
-  .tegla-pin {
-    position: relative;
-    width: 30px;
-    height: 40px;
-    transform: translate(-15px, -38px);
-    filter: drop-shadow(0 3px 4px rgba(20,20,15,0.35));
-    transition: transform .15s ease;
-  }
-  .tegla-pin:hover { transform: translate(-15px, -38px) scale(1.08); }
-  .tegla-pin svg { display: block; }
-
-  /* Popup styling */
-  .leaflet-popup-content-wrapper {
-    border-radius: 12px;
-    box-shadow: 0 14px 30px -10px rgba(20,20,15,0.4);
-    border: 1px solid var(--linie);
-  }
-  .leaflet-popup-tip { box-shadow: none; }
-  .tegla-popup { font-family: 'Inter', sans-serif; min-width: 200px; }
-  .tegla-popup .kat {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
-  }
-  .tegla-popup .kat .dot { width: 7px; height: 7px; border-radius: 50%; }
-  .tegla-popup h3 {
-    margin: 0 0 6px 0;
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 15.5px;
-    color: var(--tinte);
-    line-height: 1.25;
-  }
-  .tegla-popup p {
-    margin: 0;
-    font-size: 12.5px;
-    color: #4a5258;
-    line-height: 1.55;
-  }
-  .tegla-popup p b { color: var(--tinte); font-weight: 600; }
-
-  .leaflet-control-zoom a {
-    border-radius: 8px !important;
-    color: var(--moos) !important;
-  }
-  .leaflet-control-attribution {
-    background: rgba(246,243,236,0.85) !important;
-    border-radius: 6px 0 0 0;
-    font-size: 10.5px !important;
-  }
-
-  #tegla-reset {
-    position: absolute;
-    z-index: 5;
-    bottom: 10px;
-    right: 10px;
-    background: #fff;
-    border: 1px solid var(--linie);
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--moos);
-    padding: 7px 12px;
-    cursor: pointer;
-    box-shadow: 0 4px 10px -4px rgba(0,0,0,0.2);
-  }
-  #tegla-mapholder { position: relative; }
-</style>
-
-<div id="tegla-wrap">
-  <div id="tegla-head">
-    <h2>Referenzprojekte im Großraum Berlin–Potsdam</h2>
-    <span id="tegla-count-label"></span>
-  </div>
-  <div id="tegla-legend"></div>
-  <div id="tegla-mapholder">
-    <div id="tegla-referenzkarte"></div>
-    <button id="tegla-reset" type="button">Gesamtübersicht</button>
-  </div>
-</div>
-
 <script>
-function initTeglaMap() {
+// Großansicht für Pläne
+(function(){
+  var dlg = document.getElementById('zoom'), big = dlg.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(function(b){
+    b.addEventListener('click', function(){ var i = b.querySelector('img'); big.src = i.src; big.alt = i.alt; dlg.showModal(); });
+  });
+  document.getElementById('zoom-close').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+})();
 
-  // ---- Kategorien: Farbe + Icon-Glyph (als SVG-Pfad innerhalb 0..24 Box) ----
-  var KATEGORIEN = {
-    denkmalpflege: { label: "Denkmal & Kultur", color: "#C1652F",
-      icon: '<path d="M5 8h14M6 8v9M9 8v9M12 8v9M15 8v9M18 8v9M4 19h16M12 3 4 8h16Z" />' },
-    bildung: { label: "Bildung & Schulen", color: "#C99A45",
-      icon: '<path d="M12 4 2 9l10 5 8-4.1V15M2 9v5.5M22 9l-10 5M6 11.2V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8" />' },
-    sport: { label: "Sport & Spiel", color: "#3B7A77",
-      icon: '<circle cx="12" cy="12" r="7.2"/><path d="M12 4.8v14.4M6 8.2l12 7.6M18 8.2 6 15.8"/>' },
-    wohnen: { label: "Wohnumfeld", color: "#8C5A3C",
-      icon: '<path d="M4 11.5 12 4l8 7.5M6 10v9h12v-9M10 19v-5h4v5" />' },
-    gewerbe: { label: "Gewerbe & Klinik", color: "#5C6B70",
-      icon: '<path d="M4 20V9l5-3 5 3v2l5-2v11Z M9 13h.01M9 16h.01M14 13h.01M14 16h.01" />' },
-    parks: { label: "Parks & Grünanlagen", color: "#2F4538",
-      icon: '<path d="M12 3c3 2 5 5.2 5 8.2A5 5 0 0 1 12 16a5 5 0 0 1-5-4.8C7 8.2 9 5 12 3Z M12 16v5" />' },
-    infrastruktur: { label: "Infrastruktur", color: "#7A8A8E",
-      icon: '<path d="M3 17h18M5 17V9l4-3h6l4 3v8M9 17v-4h6v4" />' }
+// Referenzkarte
+(function(){
+  var K = {
+    denkmalpflege:{label:"Denkmal & Kultur",color:"#B5541F",icon:'<path d="M5 8h14M6 8v9M9 8v9M12 8v9M15 8v9M18 8v9M4 19h16M12 3 4 8h16Z"/>'},
+    bildung:{label:"Bildung & Schulen",color:"#B88A1E",icon:'<path d="M12 4 2 9l10 5 8-4.1V15M2 9v5.5M22 9l-10 5M6 11.2V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8"/>'},
+    sport:{label:"Sport & Spiel",color:"#2F7270",icon:'<circle cx="12" cy="12" r="7.2"/><path d="M12 4.8v14.4M6 8.2l12 7.6M18 8.2 6 15.8"/>'},
+    wohnen:{label:"Wohnumfeld",color:"#7E4E32",icon:'<path d="M4 11.5 12 4l8 7.5M6 10v9h12v-9M10 19v-5h4v5"/>'},
+    gewerbe:{label:"Gewerbe & Klinik",color:"#4F5E63",icon:'<path d="M4 20V9l5-3 5 3v2l5-2v11Z M9 13h.01M9 16h.01M14 13h.01M14 16h.01"/>'},
+    parks:{label:"Parks & Grünanlagen",color:"#2E5A44",icon:'<path d="M12 3c3 2 5 5.2 5 8.2A5 5 0 0 1 12 16a5 5 0 0 1-5-4.8C7 8.2 9 5 12 3Z M12 16v5"/>'},
+    infrastruktur:{label:"Infrastruktur",color:"#68787C",icon:'<path d="M3 17h18M5 17V9l4-3h6l4 3v8M9 17v-4h6v4"/>'}
   };
-
-  function kategorisiere(p) {
-    var t = (p.titel + " " + p.infos).toLowerCase();
+  function kat(p){
+    var t = (p.titel+" "+p.infos).toLowerCase();
     if (/denkmal|museum|schloss|unesco|nationalgalerie|kolonnade|barberini|sanssouci|jagdschloss/.test(t)) return "denkmalpflege";
     if (/schule|gymnasium|grundschule|kita|hochschule|campus.*schul/.test(t)) return "bildung";
     if (/sport|spielplatz|bolzplatz|fitness|sportforum/.test(t)) return "sport";
@@ -263,129 +219,58 @@ function initTeglaMap() {
     if (/park|garten|grün|spreepark|tiergarten|ottopark/.test(t)) return "parks";
     return "infrastruktur";
   }
-
-  function pinIcon(kat) {
-    var k = KATEGORIEN[kat];
-    var svg =
-      '<svg width="30" height="40" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg">' +
-        '<path d="M15 0C6.7 0 0 6.6 0 14.7 0 24.5 13 38 14.3 39.4a1 1 0 0 0 1.4 0C17 38 30 24.5 30 14.7 30 6.6 23.3 0 15 0Z" fill="' + k.color + '"/>' +
-        '<circle cx="15" cy="14.7" r="9.3" fill="rgba(255,255,255,0.94)"/>' +
-        '<g transform="translate(6.7,6.4)" stroke="' + k.color + '" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">' + k.icon + '</g>' +
-      '</svg>';
-    return L.divIcon({
-      html: '<div class="tegla-pin">' + svg + '</div>',
-      className: '',
-      iconSize: [30, 40],
-      iconAnchor: [15, 38]
-    });
+  function pin(c){
+    var k = K[c];
+    return L.divIcon({className:'', iconSize:[30,40], iconAnchor:[15,38],
+      html:'<div class="pin"><svg width="30" height="40" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 0C6.7 0 0 6.6 0 14.7 0 24.5 13 38 14.3 39.4a1 1 0 0 0 1.4 0C17 38 30 24.5 30 14.7 30 6.6 23.3 0 15 0Z" fill="'+k.color+'"/><circle cx="15" cy="14.7" r="9.3" fill="#fff"/><g transform="translate(6.7,6.4)" stroke="'+k.color+'" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'+k.icon+'</g></svg></div>'});
   }
 
-  var map = L.map('tegla-referenzkarte', { zoomControl: true });
-
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(map);
-
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, pane: 'shadowPane'
-  }).addTo(map);
+  var map = L.map('referenzkarte');
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {maxZoom:19, pane:'shadowPane'}).addTo(map);
 
   var projekte = [
-    {coords: [52.5165, 13.3283], titel: "PTB Berlin – Stammgelände Nord (Observatorium / Torhaus Nord)", infos: "<b>Projekt:</b> Freianlagen und Verkehrswegebauarbeiten<br><b>Adresse:</b> Marchstraße, 10587 Berlin<br><b>Leistung:</b> Betonwerksteinpflaster anthrazit, Kantensteine, Hauptzufahrt mit Ampel- & Polleranlagen, automatische Bewässerung Wiese Ost."},
-    {coords: [52.5170, 13.3243], titel: "PTB Berlin – Walther-Meißner-Bau", infos: "<b>Projekt:</b> Neubau Laborgebäude für Tieftemperaturmesstechnik<br><b>Adresse:</b> Abbestraße, 10587 Berlin<br><b>Leistung:</b> Herstellung der hochspezialisierten, schwingungsfreien Freianlagen-Infrastruktur im Laborumfeld."},
-    {coords: [52.5204, 13.3789], titel: "Erweiterung Marie-Elisabeth-Lüders-Haus (MELH)", infos: "<b>Projekt:</b> Außenanlagen Haupteingang & Freitreppe (Los 3)<br><b>Adresse:</b> Luisenstraße / Schiffbauerdamm, 10117 Berlin<br><b>Leistung:</b> Monumentale Freitreppenbauwerke, Kleinsteinpflaster, Naturwerksteinplatten über dem UES-Tunnelbauwerk."},
-    {coords: [52.4150, 13.4350], titel: "Zukunftsquartier Buckower Felder", infos: "<b>Projekt:</b> Rigolensystem Schwammstadt | <b>Leistung:</b> Tiefbeet-, Mulden- & Rigolenanlagen"},
-    {coords: [52.3168, 13.2929], titel: "TAG Ludwigsfelde (FREYLER Industriebau)", infos: "<b>Projekt:</b> Gewerbepark Löwenbrucher Ring 3 | <b>Gewerke:</b> Erdbau / Tiefbau / Entwässerung"},
-    {coords: [52.3685, 12.9234], titel: "Evangelischer Bildungscampus Werder", infos: "<b>Projekt:</b> Neubau Schulcampus Glindow | <b>Adresse:</b> Zum Schulcampus, 14542 Werder"},
-    {coords: [52.4862, 13.4863], titel: "Spreepark Berlin", infos: "<b>Projekt:</b> Bewässerungsanlage für Park- & Freianlagen | <b>Adresse:</b> Kiehnwerderallee 1"},
-    {coords: [52.3784, 13.0982], titel: "Sportforum Am Schlaatz (Potsdam)", infos: "<b>Projekt:</b> Neubau Sportforum, SLP Dreifeldsporthalle, Olympischer Weg & GaLaBau Dach | <b>Adresse:</b> Schilfhof 29"},
-    {coords: [52.3550, 13.4220], titel: "Winkelstützmauer", infos: "<b>Adresse:</b> Hermann Gebauer Straße 7, Blankenfelde"}
+    {coords:[52.5165,13.3283], titel:"PTB Berlin – Stammgelände Nord (Observatorium / Torhaus Nord)", infos:"<b>Projekt:</b> Freianlagen und Verkehrswegebauarbeiten<br><b>Adresse:</b> Marchstraße, 10587 Berlin<br><b>Leistung:</b> Betonwerksteinpflaster anthrazit, Kantensteine, Hauptzufahrt mit Ampel- & Polleranlagen, automatische Bewässerung Wiese Ost."},
+    {coords:[52.5170,13.3243], titel:"PTB Berlin – Walther-Meißner-Bau", infos:"<b>Projekt:</b> Neubau Laborgebäude für Tieftemperaturmesstechnik<br><b>Adresse:</b> Abbestraße, 10587 Berlin<br><b>Leistung:</b> Herstellung der hochspezialisierten, schwingungsfreien Freianlagen-Infrastruktur im Laborumfeld."},
+    {coords:[52.5204,13.3789], titel:"Erweiterung Marie-Elisabeth-Lüders-Haus (MELH)", infos:"<b>Projekt:</b> Außenanlagen Haupteingang & Freitreppe (Los 3)<br><b>Adresse:</b> Luisenstraße / Schiffbauerdamm, 10117 Berlin<br><b>Leistung:</b> Monumentale Freitreppenbauwerke, Kleinsteinpflaster, Naturwerksteinplatten über dem UES-Tunnelbauwerk."},
+    {coords:[52.4150,13.4350], titel:"Zukunftsquartier Buckower Felder", infos:"<b>Projekt:</b> Rigolensystem Schwammstadt | <b>Leistung:</b> Tiefbeet-, Mulden- & Rigolenanlagen"},
+    {coords:[52.3168,13.2929], titel:"TAG Ludwigsfelde (FREYLER Industriebau)", infos:"<b>Projekt:</b> Gewerbepark Löwenbrucher Ring 3 | <b>Gewerke:</b> Erdbau / Tiefbau / Entwässerung"},
+    {coords:[52.3685,12.9234], titel:"Evangelischer Bildungscampus Werder", infos:"<b>Projekt:</b> Neubau Schulcampus Glindow | <b>Adresse:</b> Zum Schulcampus, 14542 Werder"},
+    {coords:[52.4862,13.4863], titel:"Spreepark Berlin", infos:"<b>Projekt:</b> Bewässerungsanlage für Park- & Freianlagen | <b>Adresse:</b> Kiehnwerderallee 1"},
+    {coords:[52.3784,13.0982], titel:"Sportforum Am Schlaatz (Potsdam)", infos:"<b>Projekt:</b> Neubau Sportforum, SLP Dreifeldsporthalle, Olympischer Weg & GaLaBau Dach | <b>Adresse:</b> Schilfhof 29"},
+    {coords:[52.3550,13.4220], titel:"Winkelstützmauer", infos:"<b>Adresse:</b> Hermann Gebauer Straße 7, Blankenfelde"}
   ];
 
-  // Kategorie zuordnen + Marker bauen
-  var markerLayers = {};
-  Object.keys(KATEGORIEN).forEach(function(k){ markerLayers[k] = []; });
-
-  var bounds = L.latLngBounds();
-  projekte.forEach(function(p) {
-    var kat = kategorisiere(p);
-    var k = KATEGORIEN[kat];
-    var content = '<div class="tegla-popup">' +
-        '<div class="kat" style="color:' + k.color + '"><span class="dot" style="background:' + k.color + '"></span>' + k.label + '</div>' +
-        '<h3>' + p.titel + '</h3><p>' + p.infos + '</p></div>';
-    var marker = L.marker(p.coords, { icon: pinIcon(kat) }).bindPopup(content, { maxWidth: 320 });
-    marker.addTo(map);
-    markerLayers[kat].push(marker);
-    bounds.extend(p.coords);
+  var layers = {}, bounds = L.latLngBounds();
+  Object.keys(K).forEach(function(k){ layers[k] = []; });
+  projekte.forEach(function(p){
+    var c = kat(p), k = K[c];
+    var html = '<div class="pop"><div class="kat" style="color:'+k.color+'"><i style="background:'+k.color+'"></i>'+k.label+'</div><h4>'+p.titel+'</h4><p>'+p.infos+'</p></div>';
+    var m = L.marker(p.coords, {icon:pin(c)}).bindPopup(html, {maxWidth:320}).addTo(map);
+    layers[c].push(m); bounds.extend(p.coords);
   });
+  document.getElementById('count-label').textContent = projekte.length + ' Standorte';
 
-  document.getElementById('tegla-count-label').textContent = projekte.length + ' Standorte';
-
-  // Legende erzeugen
-  var legendEl = document.getElementById('tegla-legend');
-  var aktiv = {};
-  Object.keys(KATEGORIEN).forEach(function(kat){
-    aktiv[kat] = true;
-    var k = KATEGORIEN[kat];
-    var n = markerLayers[kat].length;
-    if (n === 0) return;
-    var chip = document.createElement('div');
-    chip.className = 'tegla-chip';
-    chip.innerHTML = '<span class="dot" style="background:' + k.color + '"></span>' + k.label + ' <span class="count">' + n + '</span>';
+  var leg = document.getElementById('legende'), aktiv = {};
+  Object.keys(K).forEach(function(c){
+    if (!layers[c].length) return;
+    aktiv[c] = true;
+    var chip = document.createElement('button');
+    chip.type = 'button'; chip.className = 'chip'; chip.setAttribute('aria-pressed','true');
+    chip.innerHTML = '<i style="background:'+K[c].color+'"></i>'+K[c].label+' <em>'+layers[c].length+'</em>';
     chip.addEventListener('click', function(){
-      aktiv[kat] = !aktiv[kat];
-      chip.classList.toggle('off', !aktiv[kat]);
-      markerLayers[kat].forEach(function(m){
-        if (aktiv[kat]) { if(!map.hasLayer(m)) m.addTo(map); }
-        else { map.removeLayer(m); }
-      });
+      aktiv[c] = !aktiv[c];
+      chip.classList.toggle('off', !aktiv[c]);
+      chip.setAttribute('aria-pressed', aktiv[c]);
+      layers[c].forEach(function(m){ aktiv[c] ? m.addTo(map) : map.removeLayer(m); });
     });
-    legendEl.appendChild(chip);
+    leg.appendChild(chip);
   });
 
-  document.getElementById('tegla-reset').addEventListener('click', function(){
-    map.fitBounds(bounds, { padding: [40, 40] });
-  });
-
-  setTimeout(function() {
-    map.fitBounds(bounds, { padding: [40, 40] });
-    map.invalidateSize();
-  }, 300);
-}
-initTeglaMap();
+  document.getElementById('reset').addEventListener('click', function(){ map.fitBounds(bounds, {padding:[40,40]}); });
+  setTimeout(function(){ map.invalidateSize(); map.fitBounds(bounds, {padding:[40,40]}); }, 300);
+})();
 </script>
-
-<section>
-<h2 class="section-title">Kompetenzen</h2>
-<div class="image-container"><img src="Kompetenzen.png" alt="Kompetenzen"></div>
-</div>
-</section>
-
-
-<section style="margin-top:50px;">
-    <h2 class="section-title">Ehrenamtliches Engagement</h2>
-    <div class="card">
-        <p>
-            Ehrenamtlicher Mitarbeiter der <strong>Deutschen Gartenbau-Gesellschaft 1822 e. V. (DGG 1822)</strong>.
-            Verantwortlich für die technische Umsetzung der Webseite sowie die laufende
-            Pflege und Aktualisierung der Inhalte, Darstellungen und Projektinformationen.
-        </p>
-        <p>
-            Ich habe die Webseite erstellt und betreue die kontinuierliche Weiterentwicklung
-            der digitalen Inhalte.
-        </p>
-    </div>
-</section>
-
- <section>
-<div class="image-container"><img src="Sportplatz.PNG" alt="Sportplatz"></div>
-</div>
-</section>
-
-<footer style="text-align:center;margin-top:50px;">
-&copy; 2026 Samuel David Hess. Alle Rechte vorbehalten.
-</footer>
-
 </body>
 </html>
